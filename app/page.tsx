@@ -16,7 +16,7 @@ export default function Home() {
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-accent-pink rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-blob animation-delay-2000"></div>
       <div className="absolute top-[30%] left-[30%] w-[400px] h-[400px] bg-accent-blue rounded-full mix-blend-screen filter blur-[150px] opacity-30 animate-blob animation-delay-4000"></div>
 
-      <div className="relative z-10 w-full flex flex-col items-center pt-44 md:pt-36 pb-12 px-4 md:px-8">
+      <div className="relative z-10 w-full flex flex-col items-center pt-36 md:pt-34 pb-12 px-4 md:px-8">
         
         {/* ... (Bagian Profile Card biarkan sama) ... */}
         <div className="glass w-full max-w-6xl rounded-[3rem] p-8 md:p-16 flex flex-col md:flex-row gap-12 md:gap-16 items-center relative group overflow-hidden mb-12">
