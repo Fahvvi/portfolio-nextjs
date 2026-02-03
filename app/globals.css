@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* === KONFIGURASI TEMA MODERN === */
+@theme {
+  /* Gunakan Font Inter yang bersih */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Palet Warna Gen-Z (Vibrant Gradients) */
+  --color-accent-purple: #8B5CF6; /* Violet terang */
+  --color-accent-pink: #EC4899;   /* Pink menyala */
+  --color-accent-blue: #3B82F6;   /* Biru modern */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Warna Kaca (Glass) */
+  /* Latar belakang kaca yang transparan */
+  --color-glass-bg: rgba(255, 255, 255, 0.03); 
+  /* Border tipis yang mengilap */
+  --color-glass-border: rgba(255, 255, 255, 0.08); 
+  /* Warna teks di atas kaca */
+  --color-glass-text: rgba(255, 255, 255, 0.9); 
+  --color-glass-text-dim: rgba(255, 255, 255, 0.5);
+  /* TAMBAHKAN INI */
+  --color-accent-yellow: #FACC15; /* Kuning terang */
+
+  /* Animasi untuk Background Aurora */
+  --animate-blob: blob 7s infinite;
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
   }
 }
 
+/* === UTILITY CLASSES KHUSUS === */
+
+/* Class wajib untuk membuat efek Glassmorphism */
+.glass {
+  @apply bg-glass-bg border border-glass-border backdrop-blur-[20px];
+  /* backdrop-blur adalah kunci efek kaca buram */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Efek Hover pada Glass Card */
+.glass-hover {
+  @apply transition-all duration-300 hover:bg-[rgba(255,255,255,0.08)] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(139,92,246,0.3)];
+}
+
+/* Text Gradient Modern */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-purple via-accent-pink to-accent-blue;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans);
+    background: #000; /* Base layer hitam */
+    overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Utility untuk menyembunyikan scrollbar tapi tetap bisa di-scroll */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
 }
